@@ -1,8 +1,8 @@
 export const profile = {
   name: 'Joel Ojukwu',
   title: 'Software Developer · Backend & Systems',
-  introduction: 'I build backend services and explore the systems behind them—from relational data to real-time communication.',
-  about: 'My work spans independent Go projects and professional contributions to authentication and case-management systems. I value clear tradeoffs, evidence over buzzwords, and understanding what I’m maintaining.',
+  introduction: 'I build backend services for workflow automation, infrastructure monitoring and real-time communication.',
+  about: 'At work, I’ve built authentication services, integrated face processing and handled client deployments. My independent Go projects explore job queues, container monitoring and real-time messaging.',
   email: 'joelojukwu16@gmail.com',
   github: 'https://github.com/JoelJokyu',
   tools: ['Go', 'C++', 'SQL', 'PostgreSQL', 'Redis', 'Node.js', 'PHP', 'React', 'TypeScript', 'Docker', 'Linux'],

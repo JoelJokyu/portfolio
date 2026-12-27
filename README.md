@@ -36,9 +36,9 @@ All content is accessible by clicking; typing is optional.
 | --- | --- |
 | `help` | Command reference |
 | `projects` / `ls -la` | Project directory |
-| `open 1` / `open rt-chat` | Read a project |
+| `open 1` / `open workflow-studio` | Read a project |
 | `open 1 --source` | Open its public repository; `-source` also works |
-| `open 5 --tutorial` | Open the credited Go API tutorial |
+| `open eventapp --tutorial` | Open the credited Go API tutorial |
 | `about` / `skills` / `background` / `contact` | Portfolio sections |
 | `cat about.md` | File-style navigation; help lists other aliases |
 | `hello` / `bye` / `ping` / `coffee` / `fortune` | Interactive extras |
@@ -68,7 +68,7 @@ Add entries to `src/projects.ts`; Professional mode initially shows three, with 
 
 ## Content and attribution
 
-RT Chat is the featured independent backend project. EventApp extends a tutorial-based Go API, credited in its project notes. Professional entries describe scoped contributions using anonymized titles. They contain no client records, private repository links, or proprietary source. Do not add internal briefs, credentials, customer details, biometric media, or private deployment information to this repository.
+The selected projects are Workflow Studio, Observatory and RT Chat. Observatory’s notes distinguish ongoing development from the published release. EventApp extends a tutorial-based Go API, credited in its project notes. Professional entries describe scoped contributions using anonymized titles. They contain no client records, private repository links, or proprietary source. Do not add internal briefs, credentials, customer details, biometric media, or private deployment information to this repository.
 
 The site needs no environment variables or backend. Google Fonts provides professional typography with system fallbacks. Email uses `mailto:`; there is no contact-form service, analytics integration, or application database. Dependencies retain their respective licenses.
 

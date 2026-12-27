@@ -1,6 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveCommand } from '../src/commands.ts';
+import { completeCommand, resolveCommand } from '../src/commands.ts';
+import { projects as catalog } from '../src/projects.ts';
+
+test('portfolio numbers and IDs open the same entries and public links', () => {
+  for (const [index, project] of catalog.entries()) {
+    for (const key of [index + 1, project.id]) {
+      assert.equal(resolveCommand(`open ${key}`, catalog).projectId, project.id);
+      assert.equal(resolveCommand(`open ${key} --source`, catalog).url, project.repository);
+    }
+  }
+  assert.equal(resolveCommand('open eventapp --tutorial', catalog).url, 'https://youtu.be/ERZadn9artM');
+});
 
 const projects = [
   { id: 'rt-chat', name: 'RT Chat', repository: 'https://github.com/JoelJokyu/rt-chat' },
@@ -36,4 +47,13 @@ test('navigation aliases and portfolio files work', () => {
   assert.deepEqual(resolveCommand('cat skills.txt', projects), { type: 'view', view: 'about' });
   assert.deepEqual(resolveCommand('open 1', projects), { type: 'view', view: 'projects', projectId: 'rt-chat' });
   assert.equal(resolveCommand('history', projects).type, 'history');
+});
+
+test('Tab completes project IDs and releases focus when already complete or ambiguous', () => {
+  assert.equal(completeCommand('open obs', catalog), 'open observatory');
+  assert.equal(completeCommand('OPEN W', catalog), 'open workflow-studio');
+  assert.equal(completeCommand('proje', catalog), 'projects');
+  for (const input of ['projects', 'open observatory', 'open ', 'h', '']) {
+    assert.equal(completeCommand(input, catalog), undefined);
+  }
 });

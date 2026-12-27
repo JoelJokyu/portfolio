@@ -6,6 +6,16 @@ export type CommandResult =
   | { type: 'clock' } | { type: 'game'; guess?: number; stop?: boolean }
   | { type: 'clear' } | { type: 'exit' } | { type: 'history' };
 
+export function completeCommand(input: string, entries: Entry[]) {
+  const prefix = input.toLowerCase();
+  if (!prefix) return;
+  const options = prefix.startsWith('open ')
+    ? entries.map(entry => 'open ' + entry.id)
+    : ['help', 'home', 'whoami', 'projects', 'open', 'about', 'skills', 'background', 'contact', 'clear', 'exit', 'history', 'cat', 'pwd', 'ls', 'hello', 'bye', 'ping', 'time', 'date', 'coffee', 'fortune', 'game', 'guess'];
+  const matches = options.filter(option => option.startsWith(prefix));
+  if (matches.length === 1 && matches[0] !== prefix) return matches[0];
+}
+
 export function resolveCommand(raw: string, entries: Entry[]): CommandResult {
   const normalized = raw.trim().toLowerCase().replace(/\s+/g, ' ');
   const [action, ...args] = normalized.split(' ');

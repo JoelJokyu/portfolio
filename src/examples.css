@@ -1,0 +1,39 @@
+.example .diagram-caption { margin-bottom: 12px; line-height: 1.5; }
+.example dl { margin: 0; }
+.example dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 0;
+  border-bottom: 1px solid #ecdac5;
+  font-size: 13px;
+}
+.example dd {
+  margin: 0;
+  background: #f7ebdc;
+  color: #67442a;
+  padding: 4px 7px;
+  border-radius: 4px;
+  font: 12px ui-monospace, monospace;
+}
+.example dd.updated { background: #ffdaac; color: #703105; }
+.example p { color: #61544e; font-size: 13px; line-height: 1.5; min-height: 3em; margin: 12px 0 4px; }
+.example button {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.example button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.example button span { margin-left: 4px; }
+.project-copy { min-width: 0; }
+.project-meta { flex-shrink: 0; }
+.project-top { gap: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .example dd { transition: background-color .25s ease; }
+}

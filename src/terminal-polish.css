@@ -10,3 +10,5 @@
 .terminal-tags>span{color:#b1e8bf}.terminal-home-actions button{background:#14241a;border-color:#35533f}.terminal-home-actions button:first-child{background:#77e6a1;border-color:#77e6a1}
 .terminal-prompt>button{background:#14291b;border-color:#35583f}.terminal-console-title{color:#8cb69a}.terminal-console-title>span:last-child{color:#77e6a1}
 @media(max-width:580px){.terminal-console{padding-block:15px}.terminal-output{max-height:95px}}
+
+.terminal-home-actions a{align-self:center;padding:11px 4px;font-size:12px;color:#77e6a1}

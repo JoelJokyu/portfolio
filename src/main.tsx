@@ -1,3 +1,4 @@
+import { resumeUrl } from './commands';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { projects } from './projects';
@@ -56,7 +57,7 @@ function Professional({ onTerminal }: { onTerminal: () => void }) {
       <section id="home" className="hero wrap" aria-labelledby="intro-title">
         <div className="eyebrow"><span className="tiny-line" /> SOFTWARE DEVELOPER · BACKEND & SYSTEMS</div>
         <h1 id="intro-title" tabIndex={-1}>Thoughtful software.<br />From the <em>inside out.</em></h1>
-        <div className="hero-bottom"><div><p className="intro">Hi, I’m {profile.name}. {profile.introduction}</p><a className="primary-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a></div><div className="hero-aside"><span className="small-label">WHAT I CARE ABOUT</span><p>How data moves.<br />Where failures happen.<br />How systems recover.</p></div></div>
+        <div className="hero-bottom"><div><p className="intro">Hi, I’m {profile.name}. {profile.introduction}</p><div className="hero-actions"><a className="primary-link" href="#work">Explore my work <span aria-hidden="true">↓</span></a><a className="resume-view" href={resumeUrl} target="_blank" rel="noreferrer">View résumé <Arrow /></a></div></div><div className="hero-aside"><span className="small-label">WHAT I CARE ABOUT</span><p>How data moves.<br />Where failures happen.<br />How systems recover.</p></div></div>
         <div className="hero-rule"><span>SELECTED WORK & ENGINEERING NOTES</span><span>SCROLL TO EXPLORE ↓</span></div>
       </section>
 
@@ -77,7 +78,7 @@ function Professional({ onTerminal }: { onTerminal: () => void }) {
 
       <section id="background" className="background-section wrap" aria-labelledby="background-title"><div className="section-heading"><div><span className="section-index">03 / BACKGROUND</span><h2 id="background-title">An engineering foundation.</h2></div><p>From electrical and computer engineering<br className="desktop-break" /> to building software systems.</p></div><div className="background-grid"><div><h3>Experience</h3><div className="timeline-entry"><span className="timeline-date">{profile.period}</span><h4>{profile.role}</h4><p>{profile.employer}</p></div></div><div><h3>Education</h3><div className="timeline-entry"><span className="timeline-date">{profile.educationPeriod}</span><h4>{profile.degree}</h4><p>B.Sc. · {profile.school}</p></div><div className="toolbox"><h3>Tools I work with</h3><p>{profile.tools.join(' / ')}</p></div></div></div></section>
 
-      <section id="contact" className="contact-section wrap" aria-labelledby="contact-title"><span className="section-index">04 / LET’S CONNECT</span><div className="contact-row"><h2 id="contact-title">Good software starts<br />with a conversation.</h2><div className="contact-links"><a href={`mailto:${profile.email}`}>Say hello <Arrow /><small>{profile.email}</small></a><a href={profile.github} target="_blank" rel="noreferrer">Find me on GitHub <Arrow /></a></div></div></section>
+      <section id="contact" className="contact-section wrap" aria-labelledby="contact-title"><span className="section-index">04 / LET’S CONNECT</span><div className="contact-row"><h2 id="contact-title">Good software starts<br />with a conversation.</h2><div className="contact-links"><a href={`mailto:${profile.email}`}>Say hello <Arrow /><small>{profile.email}</small></a><a href={profile.github} target="_blank" rel="noreferrer">Find me on GitHub <Arrow /></a><a href={resumeUrl} download>Download résumé ↓<small>PDF · 1 page</small></a></div></div></section>
     </main>
     <footer className="footer wrap"><span>© {new Date().getFullYear()} Joel Ojukwu</span><span>Built with care. Kept simple.</span><a className="back-top" href="#home" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></a></footer>
   </>;

@@ -57,3 +57,9 @@ test('Tab completes project IDs and releases focus when already complete or ambi
     assert.equal(completeCommand(input, catalog), undefined);
   }
 });
+
+test('resume commands distinguish viewing and downloading', () => {
+  assert.deepEqual(resolveCommand('resume', catalog), { type: 'resume', download: false });
+  assert.deepEqual(resolveCommand('resume --download', catalog), { type: 'resume', download: true });
+  assert.equal(resolveCommand('resume https://example.com', catalog).type, 'message');
+});

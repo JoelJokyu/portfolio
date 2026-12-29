@@ -1,6 +1,8 @@
+export const resumeUrl = '/Joel-Ojukwu-Resume.pdf';
 type Entry = { id: string; name: string; repository?: string; tutorial?: string };
 export type CommandResult =
   | { type: 'view'; view: 'home' | 'projects' | 'about' | 'background' | 'contact' | 'help'; projectId?: string }
+  | { type: 'resume'; download: boolean }
   | { type: 'link'; url: string; label: string }
   | { type: 'message'; message: string }
   | { type: 'clock' } | { type: 'game'; guess?: number; stop?: boolean }
@@ -11,7 +13,7 @@ export function completeCommand(input: string, entries: Entry[]) {
   if (!prefix) return;
   const options = prefix.startsWith('open ')
     ? entries.map(entry => 'open ' + entry.id)
-    : ['help', 'home', 'whoami', 'projects', 'open', 'about', 'skills', 'background', 'contact', 'clear', 'exit', 'history', 'cat', 'pwd', 'ls', 'hello', 'bye', 'ping', 'time', 'date', 'coffee', 'fortune', 'game', 'guess'];
+    : ['resume', 'help', 'home', 'whoami', 'projects', 'open', 'about', 'skills', 'background', 'contact', 'clear', 'exit', 'history', 'cat', 'pwd', 'ls', 'hello', 'bye', 'ping', 'time', 'date', 'coffee', 'fortune', 'game', 'guess'];
   const matches = options.filter(option => option.startsWith(prefix));
   if (matches.length === 1 && matches[0] !== prefix) return matches[0];
 }
@@ -19,6 +21,9 @@ export function completeCommand(input: string, entries: Entry[]) {
 export function resolveCommand(raw: string, entries: Entry[]): CommandResult {
   const normalized = raw.trim().toLowerCase().replace(/\s+/g, ' ');
   const [action, ...args] = normalized.split(' ');
+  if (normalized === 'resume' || normalized === 'resume --download') {
+    return { type: 'resume', download: normalized.endsWith('--download') };
+  }
   const routes = { home: 'home', whoami: 'home', projects: 'projects', ls: 'projects', about: 'about', skills: 'about', background: 'background', contact: 'contact', help: 'help' } as const;
   if (Object.hasOwn(routes, normalized)) return { type: 'view', view: routes[normalized as keyof typeof routes] };
   if (normalized === 'ls projects' || normalized === 'ls -la') return { type: 'view', view: 'projects' };
